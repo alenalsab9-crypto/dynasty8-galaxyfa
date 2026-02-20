@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynasty 8 Galaxy FA — Los Santos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #1e6b3c;
+  --green-dark: #0f3d22;
+  --green-bright: #2ecc71;
+  --gold: #f5c842;
+  --dark: #080c09;
+  --dark2: #0d1410;
+  --dark3: #111a13;
+  --panel: #141f16;
+  --white: #e8f0ea;
+  --muted: #5a7a60;
+  --red: #e74c3c;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  background: rgba(8,12,9,0.96);
+  border-bottom: 1px solid rgba(46,204,113,0.2);
+  backdrop-filter: blur(20px);
+}
+.nav-logo-wrap { display: flex; align-items: center; gap: 12px; }
+.nav-logo-icon {
+  width: 36px; height: 36px;
+  background: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+}
+.nav-logo-text { font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:3px; color:var(--white); line-height:1.1; }
+.nav-logo-text span { color:var(--green-bright); }
+.nav-logo-sub { font-size:9px; letter-spacing:3px; color:var(--muted); text-transform:uppercase; }
+.nav-links { display:flex; gap:0; list-style:none; }
+.nav-links li a {
+  display:block; padding:0 18px; height:64px; line-height:64px;
+  font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:600;
+  letter-spacing:2px; text-transform:uppercase; color:var(--muted); text-decoration:none;
+  transition:color 0.2s; position:relative;
+}
+.nav-links li a::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+  background:var(--green-bright); transform:scaleX(0); transition:transform 0.2s;
+}
+.nav-links li a:hover { color:var(--white); }
+.nav-links li a:hover::after { transform:scaleX(1); }
+.nav-btn {
+  padding:10px 22px; background:var(--green); color:var(--white);
+  font-family:'Rajdhani',sans-serif; font-size:11px; font-weight:700;
+  letter-spacing:3px; text-transform:uppercase; text-decoration:none;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  transition:background 0.2s;
+}
+.nav-btn:hover { background:var(--green-bright); color:var(--dark); }
+
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: linear-gradient(160deg,#080c09 0%,#0d1a10 50%,#080c09 100%);
+  padding-top: 64px;
+}
+.hero-glow {
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 40%,rgba(14,80,40,0.4) 0%,transparent 65%),
+    radial-gradient(ellipse 40% 40% at 10% 80%,rgba(0,255,106,0.07) 0%,transparent 50%);
+}
+.hero-gridlines {
+  position:absolute; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(46,204,113,0.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(46,204,113,0.05) 1px,transparent 1px);
+  background-size:50px 50px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 20%,transparent 80%);
+}
+.hero-skyline {
+  position:absolute; bottom:36px; left:0; right:0; height:40%;
+  display:flex; align-items:flex-end; gap:3px; padding:0 40px;
+  pointer-events:none; opacity:0.45;
+}
+.bld { background:linear-gradient(to top,#0c1a0f,#0a1209); border-top:1px solid rgba(46,204,113,0.12); flex-shrink:0; }
+.hero-fade {
+  position:absolute; bottom:0; left:0; right:0; height:50%;
+  background:linear-gradient(to top,var(--dark) 0%,transparent 100%);
+  pointer-events:none;
+}
+.hero-content {
+  position:relative; z-index:10;
+  padding:0 60px 100px;
+  max-width:780px;
+}
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:11px; font-weight:700; letter-spacing:5px; text-transform:uppercase;
+  color:var(--green-bright); margin-bottom:18px;
+}
+.hero-eyebrow::before {
+  content:''; width:4px; height:4px; background:var(--green-bright);
+  border-radius:50%; box-shadow:0 0 8px var(--green-bright);
+}
+.hero-h1 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(72px,13vw,150px);
+  line-height:0.88; letter-spacing:2px; color:var(--white);
+}
+.hero-h1 .main-line { display:block; white-space:nowrap; }
+.hero-h1 .outline-inline { color:transparent; -webkit-text-stroke:1px var(--green-bright); }
+.hero-h1 .gold-line { display:block; font-size:clamp(30px,5vw,60px); color:var(--gold); margin-top:4px; }
+.hero-desc { font-size:15px; font-weight:300; color:var(--muted); margin-top:22px; max-width:460px; line-height:1.7; }
+.hero-btns { display:flex; gap:12px; margin-top:34px; }
+
+.btn-p {
+  padding:14px 32px; background:var(--green); color:var(--white);
+  font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:700;
+  letter-spacing:3px; text-transform:uppercase; text-decoration:none; border:none; cursor:pointer;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  transition:background 0.2s,color 0.2s;
+}
+.btn-p:hover { background:var(--green-bright); color:var(--dark); }
+.btn-s {
+  padding:14px 32px; background:transparent; color:var(--white);
+  font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:700;
+  letter-spacing:3px; text-transform:uppercase; text-decoration:none;
+  border:1px solid rgba(46,204,113,0.35); cursor:pointer;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  transition:border-color 0.2s,color 0.2s;
+}
+.btn-s:hover { border-color:var(--green-bright); color:var(--green-bright); }
+
+.ticker {
+  position:absolute; bottom:0; left:0; right:0; height:36px;
+  background:var(--green-dark); border-top:1px solid rgba(46,204,113,0.3);
+  display:flex; align-items:center; overflow:hidden; z-index:20;
+}
+.ticker-lbl {
+  padding:0 16px; height:100%; display:flex; align-items:center;
+  background:var(--green); font-size:10px; font-weight:700; letter-spacing:3px;
+  color:var(--white); white-space:nowrap; flex-shrink:0;
+}
+.ticker-scroll {
+  display:flex; gap:60px; white-space:nowrap;
+  animation:tickerAnim 30s linear infinite; padding-left:40px;
+}
+.ticker-item { font-size:11px; font-weight:600; letter-spacing:2px; color:rgba(232,240,234,0.5); text-transform:uppercase; }
+.ticker-item b { color:var(--gold); }
+@keyframes tickerAnim { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* STATS */
+.stats { display:grid; grid-template-columns:repeat(4,1fr); background:var(--dark2); border-bottom:1px solid rgba(46,204,113,0.08); }
+.stat-b { padding:32px 28px; border-right:1px solid rgba(46,204,113,0.07); position:relative; }
+.stat-b:last-child { border-right:none; }
+.stat-b::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(to right,transparent,var(--green-bright),transparent);
+  opacity:0; transition:opacity 0.3s;
+}
+.stat-b:hover::before { opacity:1; }
+.stat-n { font-family:'Bebas Neue',sans-serif; font-size:50px; color:var(--green-bright); line-height:1; }
+.stat-l { font-size:11px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-top:4px; }
+
+/* SECTION */
+.sec { padding:90px 60px; }
+.sec-tag {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:10px; font-weight:700; letter-spacing:5px; text-transform:uppercase;
+  color:var(--green-bright); margin-bottom:10px;
+}
+.sec-tag::before { content:''; width:20px; height:2px; background:var(--green-bright); }
+.sec-ttl { font-family:'Bebas Neue',sans-serif; font-size:clamp(38px,6vw,70px); letter-spacing:2px; line-height:0.95; color:var(--white); }
+.sec-ttl .g { color:var(--green-bright); }
+.sec-ttl .y { color:var(--gold); }
+
+/* CATEGORIES */
+.cat-bg { background:var(--dark3); }
+.cat-hdr { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:44px; }
+.cat-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:230px 230px;
+  gap:3px;
+}
+.ccard { position:relative; overflow:hidden; cursor:pointer; background:var(--panel); transition:transform 0.3s; }
+.ccard:nth-child(1) { grid-column:span 2; grid-row:span 2; }
+.ccard:hover { transform:scale(0.99); }
+.ccard-emoji {
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:70px; opacity:0.06; transition:opacity 0.4s,transform 0.4s;
+}
+.ccard:nth-child(1) .ccard-emoji { font-size:120px; }
+.ccard:hover .ccard-emoji { opacity:0.13; transform:scale(1.08); }
+.ccard-ov { position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.1) 60%); }
+.ccard-brd { position:absolute; inset:0; border:1px solid rgba(46,204,113,0); transition:border-color 0.3s; }
+.ccard:hover .ccard-brd { border-color:rgba(46,204,113,0.4); }
+.ccard-info { position:absolute; bottom:0; left:0; right:0; padding:22px; }
+.ccard-cnt { font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--green-bright); margin-bottom:4px; }
+.ccard-nm { font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:2px; color:var(--white); }
+.ccard:nth-child(1) .ccard-nm { font-size:44px; }
+.ccard-arr {
+  position:absolute; top:14px; right:14px; width:28px; height:28px;
+  border:1px solid rgba(46,204,113,0.4); display:flex; align-items:center; justify-content:center;
+  font-size:12px; color:var(--green-bright); opacity:0; transition:opacity 0.3s;
+}
+.ccard:hover .ccard-arr { opacity:1; }
+
+/* CATALOGUE */
+.prop-bg { background:var(--dark); }
+.fltrs { display:flex; gap:3px; margin:28px 0 36px; flex-wrap:wrap; }
+.fbtn {
+  padding:9px 20px; background:transparent; border:1px solid rgba(255,255,255,0.09);
+  color:var(--muted); font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:600;
+  letter-spacing:2px; text-transform:uppercase; cursor:pointer; transition:all 0.2s;
+  clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+}
+.fbtn:hover,.fbtn.on { background:var(--green); border-color:var(--green); color:var(--white); }
+.fbtn.gold-btn { border-color:rgba(245,200,66,0.3); color:var(--gold); }
+.fbtn.gold-btn:hover,.fbtn.gold-btn.on { background:var(--gold); border-color:var(--gold); color:var(--dark); }
+
+.pgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+.pcard {
+  background:var(--panel); overflow:hidden;
+  border:1px solid rgba(46,204,113,0.04);
+  transition:transform 0.3s,border-color 0.3s;
+}
+.pcard:hover { transform:translateY(-4px); border-color:rgba(46,204,113,0.2); }
+.pcard.feat { grid-column:span 2; }
+.pcard-img {
+  position:relative; height:240px; background:var(--dark3); overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+.pcard.feat .pcard-img { height:340px; }
+.pcard-emoji { font-size:60px; opacity:0.07; }
+.pcard-rimg {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  filter:brightness(0.72) saturate(0.9); transition:transform 0.5s,filter 0.3s;
+}
+.pcard:hover .pcard-rimg { transform:scale(1.04); filter:brightness(0.82) saturate(1.1); }
+.pbadge {
+  position:absolute; top:12px; left:12px; padding:5px 12px;
+  font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  clip-path:polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%);
+}
+.b-or { background:var(--gold); color:var(--dark); }
+.b-vt { background:var(--green-bright); color:var(--dark); }
+.b-rd { background:var(--red); color:#fff; }
+.pcard-body { padding:20px; }
+.pcard-type { font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--green-bright); margin-bottom:5px; }
+.pcard-name { font-family:'Bebas Neue',sans-serif; font-size:24px; letter-spacing:1px; color:var(--white); margin-bottom:3px; }
+.pcard-loc { font-size:12px; color:var(--muted); margin-bottom:12px; }
+.pcard-specs {
+  display:flex; gap:14px; flex-wrap:wrap; padding:10px 0;
+  border-top:1px solid rgba(46,204,113,0.07); border-bottom:1px solid rgba(46,204,113,0.07); margin-bottom:12px;
+}
+.sp { font-size:12px; font-weight:500; color:var(--muted); }
+.pcard-price { font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:1px; color:var(--gold); }
+.pcard-price small { font-family:'Rajdhani',sans-serif; font-size:11px; font-weight:400; color:var(--muted); margin-left:4px; }
+
+/* GALLERY */
+.gal-bg { background:var(--dark2); border-top:1px solid rgba(46,204,113,0.1); padding:90px 60px; }
+.upload-zone {
+  margin-top:36px; border:1px dashed rgba(46,204,113,0.25); padding:56px 40px;
+  text-align:center; position:relative; cursor:pointer; transition:all 0.3s;
+  background:rgba(46,204,113,0.02);
+}
+.upload-zone:hover { border-color:var(--green-bright); background:rgba(46,204,113,0.04); }
+.upload-zone input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+.uz-icon { font-size:38px; opacity:0.35; margin-bottom:10px; }
+.uz-ttl { font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:3px; color:var(--white); margin-bottom:6px; }
+.uz-sub { font-size:12px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+.gal-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:3px; margin-top:24px; }
+.gal-item { position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--dark3); }
+.gal-item img { width:100%; height:100%; object-fit:cover; filter:brightness(0.8); transition:transform 0.4s,filter 0.3s; }
+.gal-item:hover img { transform:scale(1.06); filter:brightness(1); }
+.gal-ov {
+  position:absolute; inset:0; background:rgba(8,12,9,0.65);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  opacity:0; transition:opacity 0.3s;
+}
+.gal-item:hover .gal-ov { opacity:1; }
+.gal-nm { font-size:11px; font-weight:600; color:rgba(232,240,234,0.8); text-align:center; padding:0 10px; max-width:90%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.gal-add {
+  padding:7px 18px; background:var(--green); color:var(--white);
+  font-family:'Rajdhani',sans-serif; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  border:none; cursor:pointer; transition:background 0.2s;
+}
+.gal-add:hover { background:var(--green-bright); color:var(--dark); }
+.gal-del {
+  padding:7px 18px; background:var(--red); color:#fff;
+  font-family:'Rajdhani',sans-serif; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  border:none; cursor:pointer;
+}
+
+/* MODAL */
+.modal-ov {
+  position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:5000;
+  display:none; align-items:center; justify-content:center; backdrop-filter:blur(8px);
+}
+.modal-ov.open { display:flex; }
+.modal-box {
+  background:var(--panel); border:1px solid rgba(46,204,113,0.25);
+  padding:36px; width:90%; max-width:480px; position:relative;
+}
+.modal-x {
+  position:absolute; top:14px; right:14px; background:none;
+  border:1px solid rgba(46,204,113,0.2); color:var(--white);
+  width:30px; height:30px; cursor:pointer; font-size:14px;
+  display:flex; align-items:center; justify-content:center; transition:border-color 0.2s;
+}
+.modal-x:hover { border-color:var(--red); color:var(--red); }
+.modal-ttl { font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:2px; color:var(--white); margin-bottom:22px; }
+.mf { display:flex; flex-direction:column; gap:5px; margin-bottom:14px; }
+.mf label { font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+.mf input,.mf select {
+  background:rgba(46,204,113,0.04); border:1px solid rgba(46,204,113,0.15);
+  color:var(--white); padding:11px 14px; font-family:'Rajdhani',sans-serif; font-size:14px; outline:none; transition:border-color 0.25s;
+}
+.mf input:focus,.mf select:focus { border-color:var(--green-bright); }
+.mf select option { background:var(--dark2); }
+
+/* SERVICES */
+.srv-bg { background:var(--dark3); }
+.srv-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; margin-top:46px; }
+.scard { background:var(--panel); padding:38px 30px; position:relative; overflow:hidden; transition:background 0.3s; }
+.scard::after {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:var(--green-bright); transform:scaleX(0); transform-origin:left; transition:transform 0.4s;
+}
+.scard:hover::after { transform:scaleX(1); }
+.scard:hover { background:#161f18; }
+.scard-icon { font-size:34px; margin-bottom:16px; }
+.scard-name { font-family:'Bebas Neue',sans-serif; font-size:24px; letter-spacing:2px; color:var(--white); margin-bottom:8px; }
+.scard-desc { font-size:14px; color:var(--muted); line-height:1.7; }
+
+/* CONTACT */
+.contact-wrap { display:grid; grid-template-columns:1fr 1.4fr; }
+.contact-l {
+  background:var(--green-dark); padding:70px 50px; position:relative; overflow:hidden;
+}
+.contact-l::before {
+  content:'8'; position:absolute; right:-20px; bottom:-40px;
+  font-family:'Bebas Neue',sans-serif; font-size:280px; color:rgba(46,204,113,0.05);
+  line-height:1; pointer-events:none; user-select:none;
+}
+.ci-list { margin-top:36px; display:flex; flex-direction:column; gap:18px; }
+.ci-item { display:flex; align-items:flex-start; gap:14px; }
+.ci-ico {
+  width:40px; height:40px; flex-shrink:0;
+  background:rgba(46,204,113,0.1); border:1px solid rgba(46,204,113,0.2);
+  display:flex; align-items:center; justify-content:center; font-size:16px;
+}
+.ci-lbl { font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--green-bright); }
+.ci-val { font-size:14px; color:rgba(232,240,234,0.7); margin-top:2px; }
+.contact-r { background:var(--panel); padding:70px 50px; }
+.cform { display:flex; flex-direction:column; gap:14px; margin-top:28px; }
+.crow { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.cf { display:flex; flex-direction:column; gap:5px; }
+.cf label { font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+.cf input,.cf select,.cf textarea {
+  background:rgba(46,204,113,0.04); border:1px solid rgba(46,204,113,0.12);
+  color:var(--white); padding:12px 15px; font-family:'Rajdhani',sans-serif; font-size:14px; outline:none; transition:border-color 0.25s;
+}
+.cf input:focus,.cf select:focus,.cf textarea:focus { border-color:var(--green-bright); }
+.cf select option { background:var(--dark2); }
+.cf textarea { resize:vertical; min-height:90px; }
+
+/* FOOTER */
+footer {
+  background:var(--dark2); border-top:1px solid rgba(46,204,113,0.1);
+  padding:60px; display:grid; grid-template-columns:1.8fr 1fr 1fr 1fr; gap:50px;
+}
+.ft-desc { font-size:13px; color:var(--muted); line-height:1.8; margin-top:12px; max-width:250px; }
+.ftcol h4 { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--green-bright); margin-bottom:18px; }
+.ftcol ul { list-style:none; display:flex; flex-direction:column; gap:9px; }
+.ftcol a { font-size:13px; color:var(--muted); text-decoration:none; transition:color 0.2s; }
+.ftcol a:hover { color:var(--white); }
+.ft-bottom {
+  background:var(--dark); padding:16px 60px; border-top:1px solid rgba(46,204,113,0.07);
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--muted);
+}
+.ft-bottom .highlight { color:var(--green-bright); }
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav { padding:0 20px; }
+  .nav-links { display:none; }
+  .sec { padding:60px 24px; }
+  .gal-bg { padding:60px 24px; }
+  .hero-content { padding:0 24px 90px; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .cat-grid { grid-template-columns:repeat(2,1fr); grid-template-rows:auto; }
+  .ccard:nth-child(1) { grid-column:span 2; grid-row:span 1; }
+  .pgrid { grid-template-columns:1fr; }
+  .pcard.feat { grid-column:span 1; }
+  .srv-grid { grid-template-columns:1fr; }
+  .contact-wrap { grid-template-columns:1fr; }
+  footer { grid-template-columns:1fr 1fr; gap:30px; padding:40px 24px; }
+  .ft-bottom { padding:16px 24px; flex-direction:column; gap:8px; text-align:center; }
+  .crow { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- MODAL -->
+<div class="modal-ov" id="modalOv">
+  <div class="modal-box">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div class="modal-ttl">Ajouter au catalogue</div>
+    <div class="mf"><label>Nom du bien</label><input type="text" id="mName" placeholder="Ex: Villa Rockford Heights"></div>
+    <div class="mf"><label>Localisation</label><input type="text" id="mLoc" placeholder="Ex: Rockford Hills, Los Santos"></div>
+    <div class="mf">
+      <label>Type de bien</label>
+      <select id="mType">
+        <option value="villa">Villa / Maison</option>
+        <option value="immeuble">Immeuble</option>
+        <option value="entrepot">Entrepôt</option>
+        <option value="entreprise">Entreprise</option>
+        <option value="motel">Motel / Hôtel</option>
+        <option value="garage">Garage</option>
+      </select>
+    </div>
+    <div class="mf"><label>Prix</label><input type="text" id="mPrice" placeholder="Ex: $2,500,000"></div>
+    <button class="btn-p" style="width:100%;margin-top:6px;padding:14px;" onclick="confirmListing()">Ajouter →</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo-wrap">
+    <div class="nav-logo-icon">🏠</div>
+    <div>
+      <div class="nav-logo-text">DYNASTY <span>8</span></div>
+      <div class="nav-logo-sub">Galaxy FA · Los Santos</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#categories">Biens</a></li>
+    <li><a href="#catalogue">Catalogue</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <!-- 🔗 REMPLACE TON LIEN DISCORD ICI (lien invite ou lien ticket bot) -->
+  <a href="https://discord.gg/FQK4d4JX" target="_blank" class="nav-btn">🎟️ Prendre RDV</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-gridlines"></div>
+  <div class="hero-skyline">
+    <div class="bld" style="width:35px;height:55%"></div>
+    <div class="bld" style="width:55px;height:80%"></div>
+    <div class="bld" style="width:28px;height:50%"></div>
+    <div class="bld" style="width:75px;height:90%"></div>
+    <div class="bld" style="width:22px;height:65%"></div>
+    <div class="bld" style="width:50px;height:85%"></div>
+    <div class="bld" style="width:40px;height:70%"></div>
+    <div class="bld" style="width:65px;height:95%"></div>
+    <div class="bld" style="width:30px;height:75%"></div>
+    <div class="bld" style="width:80px;height:100%"></div>
+    <div class="bld" style="width:25px;height:60%"></div>
+    <div class="bld" style="width:60px;height:88%"></div>
+    <div class="bld" style="width:38px;height:72%"></div>
+    <div class="bld" style="width:48px;height:82%"></div>
+    <div class="bld" style="width:32px;height:58%"></div>
+    <div class="bld" style="width:70px;height:92%"></div>
+    <div class="bld" style="width:20px;height:48%"></div>
+    <div class="bld" style="width:55px;height:86%"></div>
+  </div>
+  <div class="hero-fade"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Agence officielle · Los Santos</div>
+    <h1 class="hero-h1">
+      <span class="main-line">DYNASTY&nbsp;<span class="outline-inline">8</span></span>
+      <span class="gold-line">Galaxy FA</span>
+    </h1>
+    <p class="hero-desc">L'agence immobilière d'exception de Los Santos et Blaine County. Villas, immeubles, entrepôts, locaux commerciaux — tout pour votre bien-être.</p>
+    <div class="hero-btns">
+      <a href="#catalogue" class="btn-p">Voir le catalogue</a>
+      <a href="#galerie" class="btn-s">Ajouter mes photos</a>
+    </div>
+  </div>
+  <div class="ticker">
+    <div class="ticker-lbl">🔴 EN DIRECT</div>
+    <div class="ticker-scroll">
+      <span class="ticker-item">🏡 Villa Rockford Hills — <b>$4,200,000</b></span>
+      <span class="ticker-item">🏢 Immeuble Vinewood — <b>$8,750,000</b></span>
+      <span class="ticker-item">🏭 Entrepôt Port de LS — <b>$2,100,000</b></span>
+      <span class="ticker-item">🏨 Motel Route 68 — <b>$950,000</b></span>
+      <span class="ticker-item">🏬 Local Del Perro — <b>$1,600,000</b></span>
+      <span class="ticker-item">🏡 Maison Mirror Park — <b>$12,500/mois</b></span>
+      <span class="ticker-item">🏡 Villa Rockford Hills — <b>$4,200,000</b></span>
+      <span class="ticker-item">🏢 Immeuble Vinewood — <b>$8,750,000</b></span>
+      <span class="ticker-item">🏭 Entrepôt Port de LS — <b>$2,100,000</b></span>
+      <span class="ticker-item">🏨 Motel Route 68 — <b>$950,000</b></span>
+      <span class="ticker-item">🏬 Local Del Perro — <b>$1,600,000</b></span>
+      <span class="ticker-item">🏡 Maison Mirror Park — <b>$12,500/mois</b></span>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-b"><div class="stat-n">240+</div><div class="stat-l">Biens disponibles</div></div>
+  <div class="stat-b"><div class="stat-n">18</div><div class="stat-l">Quartiers couverts</div></div>
+  <div class="stat-b"><div class="stat-n">$2B+</div><div class="stat-l">Transactions réalisées</div></div>
+  <div class="stat-b"><div class="stat-n">7J/7</div><div class="stat-l">Service disponible</div></div>
+</div>
+
+<!-- ===== FRAIS AGENCE ===== -->
+<div style="background:var(--green-dark);border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);padding:28px 60px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+  <div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">💰 Frais d'agence</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:2px;color:var(--white);">
+      <!-- ✏️ MODIFIE LES FRAIS ICI -->
+      <span id="frais-vente">X%</span> sur vente &nbsp;·&nbsp; <span id="frais-location">X%</span> sur location
+    </div>
+    <div style="font-size:12px;color:rgba(232,240,234,0.5);margin-top:4px;letter-spacing:1px;">
+      <!-- ✏️ MODIFIE LA DESCRIPTION DES FRAIS ICI -->
+      Frais prélevés à la signature · TVA incluse · Négociable selon le bien
+    </div>
+  </div>
+  <a href="https://discord.gg/FQK4d4JX" target="_blank" class="btn-p" style="white-space:nowrap;">🎟️ Ouvrir un ticket</a>
+</div>
+
+<!-- CATEGORIES -->
+<section class="sec cat-bg" id="categories">
+  <div class="cat-hdr">
+    <div>
+      <div class="sec-tag">Nos catégories</div>
+      <h2 class="sec-ttl">Tous types de <span class="g">biens</span></h2>
+    </div>
+    <a href="#catalogue" class="btn-s">Voir tout →</a>
+  </div>
+  <div class="cat-grid">
+    <div class="ccard" onclick="showCat('appart')">
+      <div class="ccard-emoji">🏠</div><div class="ccard-ov"></div><div class="ccard-brd"></div>
+      <div class="ccard-info"><div class="ccard-cnt">9 propriétés</div><div class="ccard-nm">Appartements</div></div>
+      <div class="ccard-arr">→</div>
+    </div>
+    <div class="ccard" onclick="showCat('villa')">
+      <div class="ccard-emoji">🏡</div><div class="ccard-ov"></div><div class="ccard-brd"></div>
+      <div class="ccard-info"><div class="ccard-cnt">3 propriétés</div><div class="ccard-nm">Villas & Penthouse</div></div>
+      <div class="ccard-arr">→</div>
+    </div>
+    <div class="ccard" onclick="showCat('entrepot')">
+      <div class="ccard-emoji">🏭</div><div class="ccard-ov"></div><div class="ccard-brd"></div>
+      <div class="ccard-info"><div class="ccard-cnt">5 entrepôts</div><div class="ccard-nm">Entrepôts</div></div>
+      <div class="ccard-arr">→</div>
+    </div>
+    <div class="ccard" onclick="showCat('entreprise')">
+      <div class="ccard-emoji">🏢</div><div class="ccard-ov"></div><div class="ccard-brd"></div>
+      <div class="ccard-info"><div class="ccard-cnt">6 propriétés</div><div class="ccard-nm">Bureaux & Clubs</div></div>
+      <div class="ccard-arr">→</div>
+    </div>
+    <div class="ccard" onclick="showCat('custom')">
+      <div class="ccard-emoji">📸</div><div class="ccard-ov"></div><div class="ccard-brd"></div>
+      <div class="ccard-info"><div class="ccard-cnt">Vos photos</div><div class="ccard-nm">Mes Biens</div></div>
+      <div class="ccard-arr">→</div>
+    </div>
+    <div class="ccard" onclick="window.open('https://discord.gg/FQK4d4JX','_blank')">
+      <div class="ccard-emoji">🎟️</div><div class="ccard-ov"></div><div class="ccard-brd"></div>
+      <div class="ccard-info"><div class="ccard-cnt">Ouvrir un ticket</div><div class="ccard-nm">Prendre RDV</div></div>
+      <div class="ccard-arr">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOGUE -->
+<section class="sec prop-bg" id="catalogue">
+  <div class="sec-tag">Catalogue</div>
+  <h2 class="sec-ttl">Biens en <span class="y">vedette</span></h2>
+  <div class="fltrs">
+    <button class="fbtn on" id="fb-all"       onclick="doFilter('all',this)">Tout</button>
+    <button class="fbtn"    id="fb-appart"     onclick="doFilter('appart',this)">Appartements</button>
+    <button class="fbtn"    id="fb-villa"      onclick="doFilter('villa',this)">Villas</button>
+    <button class="fbtn"    id="fb-entrepot"   onclick="doFilter('entrepot',this)">Entrepôts</button>
+    <button class="fbtn"    id="fb-entreprise" onclick="doFilter('entreprise',this)">Bureaux / Clubs</button>
+    <button class="fbtn gold-btn" id="fb-custom" onclick="doFilter('custom',this)">📸 Mes biens</button>
+  </div>
+  <div class="pgrid" id="propGrid">
+
+    <!-- ============================================================ -->
+    <!-- APPARTEMENTS MODESTES / MOTEL                                -->
+    <!-- ============================================================ -->
+
+    <!-- 📸 PHOTO : Appartement de premier besoin (Motel) — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="appart">
+      <div class="pcard-img"><div class="pcard-emoji">🛏️</div><div class="pbadge b-vt">Entrée de gamme</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Appartement</div>
+        <div class="pcard-name">Appartement Premier Besoin</div>
+        <div class="pcard-loc">📍 Los Santos</div>
+        <div class="pcard-specs"><span class="sp">💰 Loyer/jour</span><span class="sp">📦 50 kg stockage</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$25,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$350 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- 📸 PHOTO : Appartement Modeste — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="appart">
+      <div class="pcard-img"><div class="pcard-emoji">🏠</div><div class="pbadge b-or">Modeste</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Appartement</div>
+        <div class="pcard-name">Appartement Modeste</div>
+        <div class="pcard-loc">📍 Los Santos</div>
+        <div class="pcard-specs"><span class="sp">💰 Loyer/jour</span><span class="sp">📦 200 kg stockage</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$45,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$500 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- 📸 PHOTO : Appartement Motel — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="appart">
+      <div class="pcard-img"><div class="pcard-emoji">🏨</div><div class="pbadge b-or">Motel</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Appartement</div>
+        <div class="pcard-name">Appartement (Motel)</div>
+        <div class="pcard-loc">📍 Los Santos</div>
+        <div class="pcard-specs"><span class="sp">💰 Loyer/jour</span><span class="sp">📦 500 kg stockage</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$45,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$500 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- APPARTEMENTS MODERNES / LUXUEUX                              -->
+    <!-- ============================================================ -->
+
+    <!-- 📸 PHOTO : Appartement Moderne — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard feat" data-cat="appart">
+      <div class="pcard-img"><div class="pcard-emoji">🏢</div><div class="pbadge b-vt">Moderne</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Appartement</div>
+        <div class="pcard-name">Appartement Moderne</div>
+        <div class="pcard-loc">📍 Los Santos</div>
+        <div class="pcard-specs"><span class="sp">💰 Loyer/jour</span><span class="sp">📦 500 kg stockage</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$85,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$750 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- 📸 PHOTO : Appartement Luxueux sur deux étages — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="appart">
+      <div class="pcard-img"><div class="pcard-emoji">🏙️</div><div class="pbadge b-rd">Luxueux</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Appartement Luxe</div>
+        <div class="pcard-name">Appart. Luxueux 2 Étages</div>
+        <div class="pcard-loc">📍 Los Santos</div>
+        <div class="pcard-specs"><span class="sp">🏠 2 étages</span><span class="sp">📦 350 kg</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$3,500,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$35,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- 📸 PHOTO : Appartement Luxueux en long — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="appart">
+      <div class="pcard-img"><div class="pcard-emoji">🏙️</div><div class="pbadge b-rd">Luxueux</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Appartement Luxe</div>
+        <div class="pcard-name">Appart. Luxueux en Long</div>
+        <div class="pcard-loc">📍 Los Santos</div>
+        <div class="pcard-specs"><span class="sp">📦 200 kg stockage</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$1,800,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$15,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- 📸 PHOTO : Appartement Luxueux Moderne — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="appart">
+      <div class="pcard-img"><div class="pcard-emoji">🏙️</div><div class="pbadge b-rd">Luxueux</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Appartement Luxe</div>
+        <div class="pcard-name">Appart. Luxueux Moderne</div>
+        <div class="pcard-loc">📍 Los Santos</div>
+        <div class="pcard-specs"><span class="sp">📦 250 kg stockage</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$2,500,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$25,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- 📸 PHOTO : Appartement Luxueux Moderne Rouge — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="appart">
+      <div class="pcard-img"><div class="pcard-emoji">🏙️</div><div class="pbadge b-rd">Luxueux</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Appartement Luxe</div>
+        <div class="pcard-name">Appart. Luxueux Moderne Rouge</div>
+        <div class="pcard-loc">📍 Los Santos</div>
+        <div class="pcard-specs"><span class="sp">📦 250 kg stockage</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$2,200,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$22,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- VILLAS                                                        -->
+    <!-- ============================================================ -->
+
+    <!-- 📸 PHOTO : Villa Luxueuse Blanche — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard feat" data-cat="villa">
+      <div class="pcard-img"><div class="pcard-emoji">🏡</div><div class="pbadge b-or">Premium</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Villa</div>
+        <div class="pcard-name">Villa Luxueuse Blanche</div>
+        <div class="pcard-loc">📍 Los Santos</div>
+        <div class="pcard-specs"><span class="sp">✨ Standing</span><span class="sp">📦 250 kg</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$2,200,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$22,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- 📸 PHOTO : Villa Luxueuse Rouge — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="villa">
+      <div class="pcard-img"><div class="pcard-emoji">🏡</div><div class="pbadge b-or">Premium</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Villa</div>
+        <div class="pcard-name">Villa Luxueuse Rouge</div>
+        <div class="pcard-loc">📍 Los Santos</div>
+        <div class="pcard-specs"><span class="sp">✨ Standing</span><span class="sp">📦 250 kg</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$2,200,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$22,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- 📸 PHOTO : Penthouse Casino — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="villa">
+      <div class="pcard-img"><div class="pcard-emoji">🎰</div><div class="pbadge b-rd">Exclusif</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Penthouse</div>
+        <div class="pcard-name">Penthouse Casino</div>
+        <div class="pcard-loc">📍 Diamond Casino, LS</div>
+        <div class="pcard-specs"><span class="sp">👑 Ultra premium</span><span class="sp">📦 1500 kg</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$15,000,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$150,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- BUREAUX / ENTREPRISES                                        -->
+    <!-- ============================================================ -->
+
+    <!-- 📸 PHOTO : Bureau Simple (Psychologue) — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="entreprise">
+      <div class="pcard-img"><div class="pcard-emoji">🏢</div><div class="pbadge b-vt">Disponible</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Bureau</div>
+        <div class="pcard-name">Bureau d'Entreprise Simple</div>
+        <div class="pcard-loc">📍 Los Santos</div>
+        <div class="pcard-specs"><span class="sp">📦 100 kg</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$500,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$8,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- 📸 PHOTO : Petit Bureau Solomon — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="entreprise">
+      <div class="pcard-img"><div class="pcard-emoji">🏢</div><div class="pbadge b-vt">Disponible</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Bureau</div>
+        <div class="pcard-name">Petit Bureau d'Entreprise</div>
+        <div class="pcard-loc">📍 Los Santos</div>
+        <div class="pcard-specs"><span class="sp">📦 200 kg</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$350,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$5,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- 📸 PHOTO : Bureau Luxueux Blanc — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="entreprise">
+      <div class="pcard-img"><div class="pcard-emoji">🏛️</div><div class="pbadge b-or">Luxe</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Bureau Luxueux</div>
+        <div class="pcard-name">Bureau Luxueux Blanc</div>
+        <div class="pcard-loc">📍 Los Santos</div>
+        <div class="pcard-specs"><span class="sp">✨ Standing</span><span class="sp">📦 400 kg</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$2,500,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$25,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- 📸 PHOTO : Bureau Luxueux Moderne — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="entreprise">
+      <div class="pcard-img"><div class="pcard-emoji">🏛️</div><div class="pbadge b-or">Luxe</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Bureau Luxueux</div>
+        <div class="pcard-name">Bureau Luxueux Moderne</div>
+        <div class="pcard-loc">📍 Los Santos</div>
+        <div class="pcard-specs"><span class="sp">✨ Standing</span><span class="sp">📦 400 kg</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$2,500,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$25,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- 📸 PHOTO : Bureau Luxueux en Bois — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="entreprise">
+      <div class="pcard-img"><div class="pcard-emoji">🏛️</div><div class="pbadge b-or">Luxe</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Bureau Luxueux</div>
+        <div class="pcard-name">Bureau Luxueux en Bois</div>
+        <div class="pcard-loc">📍 Los Santos</div>
+        <div class="pcard-specs"><span class="sp">✨ Standing</span><span class="sp">📦 400 kg</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$2,500,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$25,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CLUBHOUSE                                                     -->
+    <!-- ============================================================ -->
+
+    <!-- 📸 PHOTO : Clubhouse — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="entreprise">
+      <div class="pcard-img"><div class="pcard-emoji">🍻</div><div class="pbadge b-rd">Exclusif</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Clubhouse</div>
+        <div class="pcard-name">Clubhouse</div>
+        <div class="pcard-loc">📍 Los Santos</div>
+        <div class="pcard-specs"><span class="sp">🎯 Lieu de vie</span><span class="sp">📦 550 kg</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$1,250,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$20,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ENTREPÔTS                                                     -->
+    <!-- ============================================================ -->
+
+    <!-- 📸 PHOTO : Entrepôt à Papier — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="entrepot">
+      <div class="pcard-img"><div class="pcard-emoji">🏭</div><div class="pbadge b-vt">Disponible</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Entrepôt</div>
+        <div class="pcard-name">Entrepôt à Papier</div>
+        <div class="pcard-loc">📍 Zone Industrielle, LS</div>
+        <div class="pcard-specs"><span class="sp">📦 600 kg</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$1,200,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$20,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- 📸 PHOTO : Petit Entrepôt de Stockage — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="entrepot">
+      <div class="pcard-img"><div class="pcard-emoji">🏭</div><div class="pbadge b-vt">Disponible</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Entrepôt</div>
+        <div class="pcard-name">Petit Entrepôt de Stockage</div>
+        <div class="pcard-loc">📍 Zone Industrielle, LS</div>
+        <div class="pcard-specs"><span class="sp">📦 800 kg</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$1,500,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$25,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- 📸 PHOTO : Entrepôt Chimique — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="entrepot">
+      <div class="pcard-img"><div class="pcard-emoji">⚗️</div><div class="pbadge b-rd">Spécialisé</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Entrepôt</div>
+        <div class="pcard-name">Entrepôt de Stockage Chimique</div>
+        <div class="pcard-loc">📍 Zone Industrielle, LS</div>
+        <div class="pcard-specs"><span class="sp">⚗️ Stockage chimique</span><span class="sp">📦 750 kg</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$1,800,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$30,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- 📸 PHOTO : Entrepôt Moyen — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard feat" data-cat="entrepot">
+      <div class="pcard-img"><div class="pcard-emoji">🏭</div><div class="pbadge b-or">Premium</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Entrepôt</div>
+        <div class="pcard-name">Entrepôt de Stockage Moyen</div>
+        <div class="pcard-loc">📍 Zone Industrielle, LS</div>
+        <div class="pcard-specs"><span class="sp">📦 1000 kg</span><span class="sp">🚛 Accès poids lourds</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$2,500,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$40,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+    <!-- 📸 PHOTO : Grand Entrepôt — remplace l'emoji par : <img class="pcard-rimg" src="TON_IMAGE.jpg" alt=""> -->
+    <div class="pcard" data-cat="entrepot">
+      <div class="pcard-img"><div class="pcard-emoji">🏗️</div><div class="pbadge b-rd">Exclusif</div></div>
+      <div class="pcard-body">
+        <div class="pcard-type">Entrepôt</div>
+        <div class="pcard-name">Grand Entrepôt de Stockage</div>
+        <div class="pcard-loc">📍 Zone Industrielle, LS</div>
+        <div class="pcard-specs"><span class="sp">📦 2000 kg</span><span class="sp">🚛 Quai chargement</span></div>
+        <div class="pcard-price"><!-- ✏️ PRIX ACHAT -->$4,000,000 <small>/ achat</small></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;"><!-- ✏️ PRIX LOCATION/JOUR -->$65,000 <small style="color:var(--muted)">/ jour</small></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALERIE -->
+<div class="gal-bg" id="galerie">
+  <div class="sec-tag">Galerie photos</div>
+  <h2 class="sec-ttl">Vos <span class="g">propriétés</span></h2>
+  <p style="color:var(--muted);font-size:14px;margin-top:8px;font-weight:500;">Importez vos screenshots GTA RP pour afficher vos biens et les ajouter au catalogue.</p>
+  <div class="upload-zone" id="dropZone">
+    <input type="file" id="fileInput" accept="image/*" multiple onchange="handleUpload(event)">
+    <div class="uz-icon">📸</div>
+    <div class="uz-ttl">Glissez vos screenshots ici</div>
+    <div class="uz-sub">ou cliquez pour sélectionner · JPG, PNG, WEBP</div>
+  </div>
+  <div class="gal-grid" id="galGrid"></div>
+</div>
+
+<!-- SERVICES -->
+<section class="sec srv-bg" id="services">
+  <div class="sec-tag">Services à la demande</div>
+  <h2 class="sec-ttl">Ce que nous <span class="g">proposons</span></h2>
+  <div class="srv-grid">
+    <div class="scard"><div class="scard-icon">🔑</div><div class="scard-name">Customs Immobilier</div><div class="scard-desc">Personnalisation de vos biens : rénovation, décoration, aménagement sur mesure selon votre style RP.</div></div>
+    <div class="scard"><div class="scard-icon">📋</div><div class="scard-name">Gestion Locative</div><div class="scard-desc">Gestion complète : recherche de locataires, contrats, état des lieux et suivi mensuel des loyers.</div></div>
+    <div class="scard"><div class="scard-icon">💼</div><div class="scard-name">Conseil & Expertise</div><div class="scard-desc">Accompagnement dans vos projets d'investissement avec analyse du marché Los Santos.</div></div>
+    <div class="scard"><div class="scard-icon">🏗️</div><div class="scard-name">Promotion Immobilière</div><div class="scard-desc">Développement de projets neufs, de la conception à la livraison, avec des standards d'excellence.</div></div>
+    <div class="scard"><div class="scard-icon">🤝</div><div class="scard-name">Transactions Sécurisées</div><div class="scard-desc">Documents et contrats sécurisés pour toutes vos transactions. Suivi complet du dossier jusqu'à la remise des clés.</div></div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-wrap" id="contact">
+  <div class="contact-l">
+    <div class="sec-tag">Contact</div>
+    <h2 class="sec-ttl">Parlons de<br>votre <span class="g">projet</span></h2>
+    <div class="ci-list">
+      <div class="ci-item"><div class="ci-ico">💬</div><div><div class="ci-lbl">Contact</div><div class="ci-val"><a href="https://discord.gg/FQK4d4JX" target="_blank" style="color:var(--green-bright);text-decoration:none;letter-spacing:1px;">Nous contacter →</a></div></div></div>
+      <div class="ci-item"><div class="ci-ico">📍</div><div><div class="ci-lbl">Agence principale</div><div class="ci-val">Vinewood Blvd, Los Santos</div></div></div>
+      <div class="ci-item"><div class="ci-ico">🕐</div><div><div class="ci-lbl">Horaires</div><div class="ci-val">7j/7 · 24h/24</div></div></div>
+    </div>
+  </div>
+  <div class="contact-r">
+    <div class="sec-tag">Formulaire</div>
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:2px;color:var(--white)">Demande de renseignements</h3>
+    <div class="cform">
+      <div class="crow">
+        <div class="cf"><label>Prénom</label><input type="text" placeholder="Votre prénom"></div>
+        <div class="cf"><label>Nom</label><input type="text" placeholder="Votre nom"></div>
+      </div>
+      <div class="cf"><label>Discord</label><input type="text" placeholder="VotreNom#0000"></div>
+      <div class="cf">
+        <label>Type de bien</label>
+        <select>
+          <option>Villa / Maison</option><option>Immeuble</option><option>Entrepôt</option>
+          <option>Local commercial</option><option>Motel / Hôtel</option><option>Garage</option><option>Autre</option>
+        </select>
+      </div>
+      <div class="cf"><label>Budget</label><input type="text" placeholder="Ex: $500,000 — $1,000,000"></div>
+      <div class="cf"><label>Message</label><textarea placeholder="Décrivez votre projet, le quartier souhaité, vos besoins..."></textarea></div>
+      <button class="btn-p" style="width:100%;padding:15px;font-size:13px;" onclick="sendForm()">Envoyer ma demande →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:3px;color:var(--white)">Dynasty <span style="color:var(--green-bright)">8</span></div>
+    <div style="font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:2px">Galaxy FA · Real Estate</div>
+    <p class="ft-desc">L'agence immobilière d'exception de Los Santos. Tout pour votre bien-être dans la ville.</p>
+  </div>
+  <div class="ftcol"><h4>Particuliers</h4><ul><li><a href="#">Villas & Maisons</a></li><li><a href="#">Immeubles</a></li><li><a href="#">Entrepôts</a></li><li><a href="#">Entreprises</a></li><li><a href="#">Motels</a></li><li><a href="#">Garages</a></li></ul></div>
+  <div class="ftcol"><h4>Services</h4><ul><li><a href="#">Customs</a></li><li><a href="#">Gestion locative</a></li><li><a href="#">Conseil</a></li><li><a href="#">Évaluation gratuite</a></li></ul></div>
+  <div class="ftcol"><h4>Informations</h4><ul><li><a href="#">À propos</a></li><li><a href="#">Actualités RP</a></li><li><a href="#">Témoignages</a></li><li><a href="https://discord.gg/FQK4d4JX" target="_blank">Contact</a></li></ul></div>
+</footer>
+<div class="ft-bottom">
+  <span>© 2024 Dynasty 8 Galaxy FA — Los Santos</span>
+  <span class="highlight">Tout pour votre bien-être !</span>
+</div>
+
+<script>
+// FILTER
+function doFilter(type, btn) {
+  var cards = document.querySelectorAll('#propGrid .pcard');
+  for (var i = 0; i < cards.length; i++) {
+    var c = cards[i];
+    if (type === 'all') {
+      c.style.display = '';
+    } else {
+      c.style.display = (c.getAttribute('data-cat') === type) ? '' : 'none';
+    }
+  }
+  var btns = document.querySelectorAll('.fbtn');
+  for (var j = 0; j < btns.length; j++) btns[j].classList.remove('on');
+  if (btn) btn.classList.add('on');
+  document.getElementById('catalogue').scrollIntoView({ behavior: 'smooth' });
+}
+
+function showCat(type) {
+  var btn = document.getElementById('fb-' + type);
+  doFilter(type, btn);
+}
+
+// UPLOAD
+var _pendingSrc = null;
+
+function handleUpload(e) {
+  var files = e.target.files;
+  for (var i = 0; i < files.length; i++) {
+    (function(file) {
+      var reader = new FileReader();
+      reader.onload = function(ev) { addToGallery(ev.target.result, file.name); };
+      reader.readAsDataURL(file);
+    })(files[i]);
+  }
+}
+
+function addToGallery(src, name) {
+  var label = name.replace(/\.[^/.]+$/, '');
+  var key = 'img_' + Date.now() + '_' + Math.random().toString(36).substr(2,5);
+  window[key] = src;
+  var grid = document.getElementById('galGrid');
+  var div = document.createElement('div');
+  div.className = 'gal-item';
+  div.innerHTML =
+    '<img src="' + src + '" alt="">' +
+    '<div class="gal-ov">' +
+      '<div class="gal-nm">' + label + '</div>' +
+      '<button class="gal-add" onclick="openModal(\'' + key + '\',\'' + label.replace(/'/g,'&#39;') + '\')">+ Ajouter au catalogue</button>' +
+      '<button class="gal-del" onclick="this.closest(\'.gal-item\').remove()">Supprimer</button>' +
+    '</div>';
+  grid.appendChild(div);
+}
+
+// MODAL
+function openModal(key, label) {
+  _pendingSrc = window[key] || null;
+  document.getElementById('mName').value = label;
+  document.getElementById('mLoc').value = '';
+  document.getElementById('mPrice').value = '';
+  document.getElementById('modalOv').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalOv').classList.remove('open');
+  _pendingSrc = null;
+}
+
+document.getElementById('modalOv').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+function confirmListing() {
+  var name  = document.getElementById('mName').value  || 'Mon bien';
+  var loc   = document.getElementById('mLoc').value   || 'Los Santos';
+  var type  = document.getElementById('mType').value;
+  var price = document.getElementById('mPrice').value || 'Sur demande';
+
+  var icons  = { villa:'🏡', immeuble:'🏢', entrepot:'🏭', entreprise:'🏬', motel:'🏨', garage:'🚗' };
+  var labels = { villa:'Villa', immeuble:'Immeuble', entrepot:'Entrepôt', entreprise:'Entreprise', motel:'Motel', garage:'Garage' };
+
+  var card = document.createElement('div');
+  card.className = 'pcard';
+  card.setAttribute('data-cat', 'custom');
+
+  var imgHtml = _pendingSrc
+    ? '<img class="pcard-rimg" src="' + _pendingSrc + '" alt=""><div class="pbadge b-vt">Nouveau</div>'
+    : '<div class="pcard-emoji">' + (icons[type] || '🏠') + '</div><div class="pbadge b-vt">Nouveau</div>';
+
+  var priceFmt = price.indexOf('$') >= 0 ? price : '$' + price;
+
+  card.innerHTML =
+    '<div class="pcard-img">' + imgHtml + '</div>' +
+    '<div class="pcard-body">' +
+      '<div class="pcard-type">' + (labels[type]||'Bien') + '</div>' +
+      '<div class="pcard-name">' + name + '</div>' +
+      '<div class="pcard-loc">📍 ' + loc + '</div>' +
+      '<div class="pcard-specs"><span class="sp">' + (icons[type]||'🏠') + ' ' + (labels[type]||'Bien') + '</span></div>' +
+      '<div class="pcard-price">' + priceFmt + ' <small>/ vente</small></div>' +
+    '</div>';
+
+  document.getElementById('propGrid').appendChild(card);
+  closeModal();
+  var btn = document.getElementById('fb-custom');
+  doFilter('custom', btn);
+}
+
+// DRAG & DROP
+var dz = document.getElementById('dropZone');
+dz.addEventListener('dragover', function(e) { e.preventDefault(); dz.style.borderColor = 'var(--green-bright)'; });
+dz.addEventListener('dragleave', function() { dz.style.borderColor = ''; });
+dz.addEventListener('drop', function(e) {
+  e.preventDefault();
+  dz.style.borderColor = '';
+  handleUpload({ target: { files: e.dataTransfer.files } });
+});
+
+// FORM
+function sendForm() {
+  alert('✅ Demande envoyée !\nNotre équipe vous contactera sous 24h.\nBienvenue chez Dynasty 8 Galaxy FA !');
+}
+</script>
+</body>
+</html>
