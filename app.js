@@ -38,6 +38,7 @@ function addToGallery(src, name) {
   var label = name.replace(/\.[^/.]+$/, '');
   var key = 'img_' + Date.now() + '_' + Math.random().toString(36).substr(2,5);
   window[key] = src;
+
   var grid = document.getElementById('galGrid');
   var div = document.createElement('div');
   div.className = 'gal-item';
@@ -100,6 +101,7 @@ function confirmListing() {
 
   document.getElementById('propGrid').appendChild(card);
   closeModal();
+
   var btn = document.getElementById('fb-custom');
   doFilter('custom', btn);
 }
@@ -114,9 +116,66 @@ dz.addEventListener('drop', function(e) {
   handleUpload({ target: { files: e.dataTransfer.files } });
 });
 
-// FORM
+// FORM (Discord Webhook)
 function sendForm() {
-  //  WEBHOOK DISCORD 
-  const webhookUrl = "https://discord.com/api/webhooks/1474386359085961226/AkxOYpkMiBagdNqWa0gVoxnCoWttMiD2hzUvJvMu0EoHVPQGqoUWl4_mBQSXfsxAlOhq";
-  alert('✅ Demande envoyée !\nNotre équipe vous contactera sous 24h.\nBienvenue chez Dynasty 8 Galaxy FA !');
+  var webhook = "https://discord.com/api/webhooks/1474386359085961226/AkxOYpkMiBagdNqWa0gVoxnCoWttMiD2hzUvJvMu0EoHVPQGqoUWl4_mBQSXfsxAlOhq";
+
+  var prenom   = document.getElementById('f-prenom').value  || "Non renseigné";
+  var nom      = document.getElementById('f-nom').value     || "Non renseigné";
+  var discord  = document.getElementById('f-discord').value || "Non renseigné";
+  var typeBien = document.getElementById('f-type').value    || "Non renseigné";
+  var budget   = document.getElementById('f-budget').value  || "Non renseigné";
+  var message  = document.getElementById('f-message').value || "Aucun message";
+
+  var embed = {
+    embeds: [{
+      title: "🏠 Nouvelle demande — Dynasty 8 Galaxy FA",
+      color: 0x2ecc71,
+      fields: [
+        { name: "👤 Nom", value: prenom + " " + nom, inline: true },
+        { name: "💬 Discord", value: discord, inline: true },
+        { name: "🏡 Type de bien", value: typeBien, inline: true },
+        { name: "💰 Budget", value: budget, inline: true },
+        { name: "📝 Message", value: message, inline: false }
+      ],
+      footer: { text: "Dynasty 8 Galaxy FA • Los Santos" },
+      timestamp: new Date().toISOString()
+    }]
+  };
+
+  // POST via form + iframe (contournement)
+  var form = document.createElement('form');
+  form.method = 'POST';
+  form.action = webhook;
+  form.enctype = 'application/x-www-form-urlencoded';
+  form.target = 'discord-iframe';
+  form.style.display = 'none';
+
+  var payload = JSON.stringify(embed);
+  var input = document.createElement('input');
+  input.type = 'hidden';
+  input.name = 'payload_json';
+  input.value = payload;
+  form.appendChild(input);
+  document.body.appendChild(form);
+
+  var iframe = document.getElementById('discord-iframe');
+  if (!iframe) {
+    iframe = document.createElement('iframe');
+    iframe.name = 'discord-iframe';
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+  }
+
+  iframe.onload = function() {
+    alert("✅ Demande envoyée ! Notre équipe vous contactera bientôt sur Discord.");
+    document.getElementById('f-prenom').value  = "";
+    document.getElementById('f-nom').value     = "";
+    document.getElementById('f-discord').value = "";
+    document.getElementById('f-budget').value  = "";
+    document.getElementById('f-message').value = "";
+    document.body.removeChild(form);
+  };
+
+  form.submit();
 }
