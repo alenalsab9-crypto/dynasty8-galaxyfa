@@ -116,5 +116,7 @@ dz.addEventListener('drop', function(e) {
 
 // FORM
 function sendForm() {
+  //  WEBHOOK DISCORD 
+  const webhookUrl = "https://discord.com/api/webhooks/1474386359085961226/AkxOYpkMiBagdNqWa0gVoxnCoWttMiD2hzUvJvMu0EoHVPQGqoUWl4_mBQSXfsxAlOhq";
   alert('✅ Demande envoyée !\nNotre équipe vous contactera sous 24h.\nBienvenue chez Dynasty 8 Galaxy FA !');
 }
